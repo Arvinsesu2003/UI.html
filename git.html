@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureStyle Auth UI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* Define Color Variables for Light and Dark Mode */
+        :root {
+            --bg-color: #f0f0f0;
+            --container-bg: #ffffff;
+            --text-color: #1f2937; /* Gray 800 */
+            --subtext-color: #6b7280; /* Gray 500 */
+            --input-bg: #ffffff;
+            --input-border: #d1d5db; /* Gray 300 */
+        }
+
+        .dark {
+            --bg-color: #1f2937; /* Gray 800 */
+            --container-bg: #374151; /* Gray 700 */
+            --text-color: #f3f4f6; /* Gray 100 */
+            --subtext-color: #9ca3af; /* Gray 400 */
+            --input-bg: #4b5563; /* Gray 600 */
+            --input-border: #4b5563; /* Gray 600 */
+        }
+
+        /* Apply Variables */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-color);
+            min-height: 100vh;
+            transition: background-color 0.3s ease;
+        }
+        .auth-container {
+            background-color: var(--container-bg);
+            transition: background-color 0.3s ease;
+            max-width: 400px;
+        }
+        .text-custom-main { color: var(--text-color); }
+        .text-custom-sub { color: var(--subtext-color); }
+        .input-custom {
+            background-color: var(--input-bg);
+            border-color: var(--input-border);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+        .input-icon { color: var(--subtext-color); }
+
+        /* Existing Styles */
+        .error-message {
+            opacity: 0;
+            max-height: 0;
+            transition: opacity 0.3s ease, max-height 0.3s ease;
+        }
+        .error-message.active {
+            opacity: 1;
+            max-height: 50px;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+
+    <button id="theme-toggle" class="fixed top-4 right-4 p-3 rounded-full bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-gray-200 shadow-lg hover:shadow-xl transition-all duration-300">
+        <i id="theme-icon" class="fas fa-sun"></i>
+    </button>
+
+    <div id="auth-container" class="auth-container w-full rounded-xl shadow-2xl p-8 md:p-10" data-view="login">
+        
+        <h2 id="form-header" class="text-3xl font-bold mb-2 text-center text-custom-main">Welcome Back</h2>
+        <p id="form-subheader" class="mb-8 text-center text-custom-sub">Sign in to access your dashboard.</p>
+
+        <form id="login-form" class="space-y-6">
+            
+            <div>
+                <label for="login-email" class="block text-sm font-medium mb-1 text-custom-main">Email Address</label>
+                <div class="relative">
+                    <input type="email" id="login-email" name="email" placeholder="you@example.com" class="w-full pl-10 pr-4 py-3 border rounded-lg focus:ring-emerald-500 focus:border-emerald-500 transition duration-150 input-custom" required>
+                    <i class="fas fa-envelope absolute left-3 top-1/2 transform -translate-y-1/2 input-icon"></i>
+                </div>
+            </div>
+
+            <div>
+                <label for="login-password" class="block text-sm font-medium mb-1 text-custom-main">Password</label>
+                <div class="relative">
+                    <input type="password" id="login-password" name="password" placeholder="" class="w-full pl-10 pr-10 py-3 border rounded-lg focus:ring-emerald-500 focus:border-emerald-500 transition duration-150 input-custom" required>
+                    <i class="fas fa-lock absolute left-3 top-1/2 transform -translate-y-1/2 input-icon"></i>
+                    <button type="button" class="toggle-password absolute right-3 top-1/2 transform -translate-y-1/2 text-custom-sub hover:text-custom-main" data-target="login-password">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                <div class="text-right mt-2">
+                    <a href="#" class="text-sm text-emerald-500 hover:text-emerald-700 transition duration-150">Forgot Password?</a>
+                </div>
+            </div>
+            
+            <div id="login-error" class="error-message p-3 bg-red-100 text-red-700 text-sm rounded-lg" role="alert">
+                Please fill out all required fields.
+            </div>
+
+            <button type="submit" class="w-full bg-emerald-500 text-white font-semibold py-3 rounded-lg hover:bg-emerald-600 transition duration-300 shadow-md">
+                Log In
+            </button>
+
+            <div class="relative flex items-center py-2">
+                <div class="flex-grow border-t border-gray-300 dark:border-gray-500"></div>
+                <span class="flex-shrink mx-4 text-custom-sub text-sm">OR</span>
+                <div class="flex-grow border-t border-gray-300 dark:border-gray-500"></div>
+            </div>
+            <button type="button" class="w-full flex items-center justify-center space-x-2 bg-gray-100 dark:bg-gray-600 text-custom-main font-semibold py-3 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition duration-300">
+                <i class="fab fa-google"></i>
+                <span>Sign in with Google</span>
+            </button>
+
+            <p class="text-center text-custom-sub pt-4">
+                Don't have an account? <a href="#" id="switch-to-signup" class="text-emerald-500 font-semibold hover:text-emerald-700 transition duration-150">Sign Up</a>
+            </p>
+        </form>
+
+        <form id="signup-form" class="space-y-6 hidden">
+            
+            <div>
+                <label for="signup-name" class="block text-sm font-medium mb-1 text-custom-main">Full Name</label>
+                <div class="relative">
+                    <input type="text" id="signup-name" name="name" placeholder="John Doe" class="w-full pl-10 pr-4 py-3 border rounded-lg focus:ring-emerald-500 focus:border-emerald-500 transition duration-150 input-custom" required>
+                    <i class="fas fa-user absolute left-3 top-1/2 transform -translate-y-1/2 input-icon"></i>
+                </div>
+            </div>
+
+            <div>
+                <label for="signup-email" class="block text-sm font-medium mb-1 text-custom-main">Email Address</label>
+                <div class="relative">
+                    <input type="email" id="signup-email" name="email" placeholder="you@example.com" class="w-full pl-10 pr-4 py-3 border rounded-lg focus:ring-emerald-500 focus:border-emerald-500 transition duration-150 input-custom" required>
+                    <i class="fas fa-envelope absolute left-3 top-1/2 transform -translate-y-1/2 input-icon"></i>
+                </div>
+            </div>
+
+            <div>
+                <label for="signup-password" class="block text-sm font-medium mb-1 text-custom-main">Password</label>
+                <div class="relative">
+                    <input type="password" id="signup-password" name="password" placeholder="Create a password" class="w-full pl-10 pr-10 py-3 border rounded-lg focus:ring-emerald-500 focus:border-emerald-500 transition duration-150 input-custom" required>
+                    <i class="fas fa-lock absolute left-3 top-1/2 transform -translate-y-1/2 input-icon"></i>
+                    <button type="button" class="toggle-password absolute right-3 top-1/2 transform -translate-y-1/2 text-custom-sub hover:text-custom-main" data-target="signup-password">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <label for="signup-confirm-password" class="block text-sm font-medium mb-1 text-custom-main">Confirm Password</label>
+                <div class="relative">
+                    <input type="password" id="signup-confirm-password" name="confirm-password" placeholder="Confirm your password" class="w-full pl-10 pr-10 py-3 border rounded-lg focus:ring-emerald-500 focus:border-emerald-500 transition duration-150 input-custom" required>
+                    <i class="fas fa-lock absolute left-3 top-1/2 transform -translate-y-1/2 input-icon"></i>
+                    <button type="button" class="toggle-password absolute right-3 top-1/2 transform -translate-y-1/2 text-custom-sub hover:text-custom-main" data-target="signup-confirm-password">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="signup-error" class="error-message p-3 bg-red-100 text-red-700 text-sm rounded-lg" role="alert">
+                Please fill out all required fields.
+            </div>
+
+            <button type="submit" class="w-full bg-emerald-500 text-white font-semibold py-3 rounded-lg hover:bg-emerald-600 transition duration-300 shadow-md">
+                Create Account
+            </button>
+
+            <p class="text-center text-custom-sub pt-4">
+                Already have an account? <a href="#" id="switch-to-login" class="text-emerald-500 font-semibold hover:text-emerald-700 transition duration-150">Log In</a>
+            </p>
+        </form>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const authContainer = document.getElementById('auth-container');
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            const switchToSignup = document.getElementById('switch-to-signup');
+            const switchToLogin = document.getElementById('switch-to-login');
+            const formHeader = document.getElementById('form-header');
+            const formSubheader = document.getElementById('form-subheader');
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            
+            const loginError = document.getElementById('login-error');
+            const signupError = document.getElementById('signup-error');
+
+            // --- Dark Mode Logic ---
+            const currentTheme = localStorage.getItem('theme');
+            if (currentTheme === 'dark') {
+                document.body.classList.add('dark');
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            } else if (!currentTheme && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                 // Check OS preference if no theme saved
+                document.body.classList.add('dark');
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark');
+                if (document.body.classList.contains('dark')) {
+                    localStorage.setItem('theme', 'dark');
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                } else {
+                    localStorage.setItem('theme', 'light');
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                }
+            });
+            // --- End Dark Mode Logic ---
+
+            // --- Form Switching Logic (unchanged) ---
+            const toggleForm = (targetView) => {
+                // ... (rest of the toggleForm logic)
+                if (targetView === 'signup') {
+                    loginForm.classList.add('hidden');
+                    signupForm.classList.remove('hidden');
+                    formHeader.textContent = 'Create Your Account';
+                    formSubheader.textContent = 'Join us and start building!';
+                    authContainer.setAttribute('data-view', 'signup');
+                } else {
+                    signupForm.classList.add('hidden');
+                    loginForm.classList.remove('hidden');
+                    formHeader.textContent = 'Welcome Back';
+                    formSubheader.textContent = 'Sign in to access your dashboard.';
+                    authContainer.setAttribute('data-view', 'login');
+                }
+                loginError.classList.remove('active');
+                signupError.classList.remove('active');
+            };
+
+            switchToSignup.addEventListener('click', (e) => {
+                e.preventDefault();
+                toggleForm('signup');
+            });
+
+            switchToLogin.addEventListener('click', (e) => {
+                e.preventDefault();
+                toggleForm('login');
+            });
+
+            // --- Password Visibility Toggle (unchanged) ---
+            document.querySelectorAll('.toggle-password').forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    const targetInput = document.getElementById(targetId);
+                    const icon = this.querySelector('i');
+
+                    if (targetInput.type === 'password') {
+                        targetInput.type = 'text';
+                        icon.classList.remove('fa-eye');
+                        icon.classList.add('fa-eye-slash');
+                    } else {
+                        targetInput.type = 'password';
+                        icon.classList.remove('fa-eye-slash');
+                        icon.classList.add('fa-eye');
+                    }
+                });
+            });
+
+            // --- Form Validation and Submission Simulation (unchanged) ---
+            const validateForm = (form, errorBox) => {
+                const requiredInputs = form.querySelectorAll('[required]');
+                let isValid = true;
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                requiredInputs.forEach(input => {
+                    input.classList.remove('border-red-500');
+                    if (!input.value.trim()) {
+                        input.classList.add('border-red-500');
+                        isValid = false;
+                    }
+                });
+
+                if (form.id === 'signup-form') {
+                    const emailInput = document.getElementById('signup-email');
+                    const passwordInput = document.getElementById('signup-password');
+                    const confirmPasswordInput = document.getElementById('signup-confirm-password');
+
+                    if (!emailRegex.test(emailInput.value)) {
+                        emailInput.classList.add('border-red-500');
+                        isValid = false;
+                        errorBox.textContent = "Please enter a valid email address.";
+                    } else if (passwordInput.value !== confirmPasswordInput.value) {
+                        passwordInput.classList.add('border-red-500');
+                        confirmPasswordInput.classList.add('border-red-500');
+                        isValid = false;
+                        errorBox.textContent = "Passwords do not match.";
+                    } else if (passwordInput.value.length < 6) {
+                        passwordInput.classList.add('border-red-500');
+                        isValid = false;
+                        errorBox.textContent = "Password must be at least 6 characters long.";
+                    }
+                }
+                
+                if (!isValid && errorBox.textContent.includes("fill out all required fields")) {
+                     errorBox.textContent = "Please fill out all required fields.";
+                }
+
+                if (!isValid) {
+                    errorBox.classList.add('active');
+                } else {
+                    errorBox.classList.remove('active');
+                }
+
+                return isValid;
+            };
+
+            const handleSubmit = (form, errorBox) => {
+                if (!validateForm(form, errorBox)) {
+                    return;
+                }
+
+                const submitButton = form.querySelector('button[type="submit"]');
+                const originalText = submitButton.innerHTML;
+                
+                submitButton.disabled = true;
+                submitButton.innerHTML = <i class="fas fa-spinner fa-spin mr-2"></i> Processing...;
+
+                setTimeout(() => {
+                    alert(Success! ${form.id === 'login-form' ? 'Logging in' : 'Account created'} for: ${form.querySelector('input[name="email"]').value}. (Check console for dummy data));
+                    console.log('Form Data:', Object.fromEntries(new FormData(form).entries()));
+                    
+                    form.reset();
+                    submitButton.disabled = false;
+                    submitButton.innerHTML = originalText;
+
+                    if (form.id === 'signup-form') {
+                        toggleForm('login');
+                    }
+                }, 1500);
+            };
+
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                handleSubmit(loginForm, loginError);
+            });
+
+            signupForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                handleSubmit(signupForm, signupError);
+            });
+        });
+    </script>
+</body>
+</html>

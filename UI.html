@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sree Skin & Hair Clinic - Advanced treatments for skin and hair care.">
+    <title>Sree Skin & Hair Clinic</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Advanced CSS for layout and responsiveness */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1601979031925-424e53b6caaa?auto=format&fit=crop&w=1200&q=80') 
+                        center/cover no-repeat;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            margin: 0;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            background: #333;
+            color: white;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 1rem;
+            transition: background 0.3s;
+        }
+        nav a:hover {
+            background: #555;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        .services, .gallery, .testimonials {
+            margin: 2rem 0;
+        }
+        .services h2, .gallery h2, .testimonials h2 {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .services .card, .gallery .card, .testimonials .card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background: #333;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Welcome to Sree Skin & Hair Clinic</h1>
+        <p>Advanced treatments for all your skin and hair care needs.</p>
+    </header>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <main class="container">
+        <section id="home">
+            <h2>Overview</h2>
+            <p>Discover the best treatments for your skin and hair at our clinic. We combine expertise with advanced technology to deliver exceptional results.</p>
+        </section>
+        <section id="about">
+            <h2>About Us</h2>
+            <p>Meet Dr. Sree, a renowned dermatologist with over 15 years of experience. Our clinic is dedicated to providing personalized care in a welcoming environment.</p>
+        </section>
+        <section id="services" class="services">
+            <h2>Our Services</h2>
+            <div class="card">
+                <h3>Skin Treatments</h3>
+                <p>Acne treatment, anti-aging solutions, pigmentation correction, and more.</p>
+            </div>
+            <div class="card">
+                <h3>Hair Treatments</h3>
+                <p>Hair fall solutions, PRP therapy, hair transplants, and more.</p>
+            </div>
+        </section>
+        <section id="gallery" class="gallery">
+            <h2>Gallery</h2>
+            <div class="card">
+                <p>Before and after photos of our treatments.</p>
+            </div>
+        </section>
+        <section id="testimonials" class="testimonials">
+            <h2>What Our Clients Say</h2>
+            <div class="card">
+                <p>"The best clinic for skin care! Highly recommend their services." - Client A</p>
+            </div>
+        </section>
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>Location: 123 Main Street, City</p>
+            <p>Phone: <a href="tel:+1234567890">+1234567890</a></p>
+            <p>WhatsApp: <a href="https://wa.me/1234567890">Chat with us</a></p>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 Sree Skin & Hair Clinic. All rights reserved.</p>
+    </footer>
+</body>
+</html>

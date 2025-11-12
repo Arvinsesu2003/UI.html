@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BeautyMed Aesthetic Clinic</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  
+  <style id="app-style">
+    body {
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+    
+    .hero-section {
+      background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://cdn.pixabay.com/photo/2019/11/11/10/05/spa-4618488_1280.jpg');
+      background-size: cover;
+      background-position: center;
+      height: 80vh;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .testimonial-card {
+      height: 100%;
+    }
+    
+    .gallery-img {
+      transition: transform 0.3s ease;
+    }
+    
+    .gallery-img:hover {
+      transform: scale(1.03);
+    }
+
+    #mobile-menu {
+      transition: transform 0.3s ease-in-out;
+      transform: translateX(-100%);
+    }
+    
+    #mobile-menu.open {
+      transform: translateX(0);
+    }
+    
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: #10b981;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    
+    .accordion-open .accordion-content {
+      max-height: 1000px;
+    }
+    
+    .accordion-icon {
+      transition: transform 0.3s ease;
+    }
+    
+    .accordion-open .accordion-icon {
+      transform: rotate(180deg);
+    }
+
+    .form-input:focus {
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    .loading-spinner {
+      border: 4px solid rgba(0, 0, 0, 0.1);
+      border-left-color: #10b981;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: #10b981;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <header class="fixed w-full bg-white shadow-md z-50">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="flex justify-between items-center py-4">
+        <a href="#home" class="flex items-center space-x-2">
+          <i class="fas fa-clinic-medical text-emerald-500 text-2xl"></i>
+          <span class="text-xl font-bold text-gray-800">BeautyMed</span>
+        </a>
+        
+        <nav class="hidden md:flex space-x-8">
+          <a href="#home" class="nav-link active text-gray-800 hover:text-emerald-500 transition duration-300">Home</a>
+          <a href="#about" class="nav-link text-gray-800 hover:text-emerald-500 transition duration-300">About Us</a>
+          <a href="#services" class="nav-link text-gray-800 hover:text-emerald-500 transition duration-300">Services</a>
+          <a href="#gallery" class="nav-link text-gray-800 hover:text-emerald-500 transition duration-300">Gallery</a>
+          <a href="#testimonials" class="nav-link text-gray-800 hover:text-emerald-500 transition duration-300">Testimonials</a>
+          <a href="#contact" class="nav-link text-gray-800 hover:text-emerald-500 transition duration-300">Contact</a>
+        </nav>
+        
+        <button id="mobile-menu-btn" class="md:hidden text-gray-800 hover:text-emerald-500 transition duration-300">
+          <i class="fas fa-bars text-2xl"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  
+  <div id="mobile-menu" class="fixed top-0 left-0 h-full w-3/4 bg-white z-50 shadow-lg p-5 md:hidden">
+    <div class="flex justify-between items-center mb-8">
+      <a href="#home" class="flex items-center space-x-2">
+        <i class="fas fa-clinic-medical text-emerald-500 text-2xl"></i>
+        <span class="text-xl font-bold text-gray-800">BeautyMed</span>
+      </a>
+      <button id="close-menu-btn" class="text-gray-800">
+        <i class="fas fa-times text-2xl"></i>
+      </button>
+    </div>
+    <nav class="flex flex-col space-y-6">
+      <a href="#home" class="text-lg text-gray-800 hover:text-emerald-500 transition duration-300">Home</a>
+      <a href="#about" class="text-lg text-gray-800 hover:text-emerald-500 transition duration-300">About Us</a>
+      <a href="#services" class="text-lg text-gray-800 hover:text-emerald-500 transition duration-300">Services</a>
+      <a href="#gallery" class="text-lg text-gray-800 hover:text-emerald-500 transition duration-300">Gallery</a>
+      <a href="#testimonials" class="text-lg text-gray-800 hover:text-emerald-500 transition duration-300">Testimonials</a>
+      <a href="#contact" class="text-lg text-gray-800 hover:text-emerald-500 transition duration-300">Contact</a>
+    </nav>
+    <div class="mt-10 pt-6 border-t">
+      <a href="#contact" class="block text-center bg-emerald-500 text-white py-3 px-4 rounded-lg hover:bg-emerald-600 transition duration-300">
+        Book Appointment
+      </a>
+    </div>
+  </div>
+  
+  <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden md:hidden"></div>
+
+  <section id="home" class="pt-20">
+    <div class="hero-section flex items-center justify-center">
+      <div class="text-center text-white px-4 md:px-0" data-aos="fade-up">
+        <h1 class="text-4xl md:text-6xl font-bold mb-4">Beauty & Wellness Clinic</h1>
+        <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto">Advanced aesthetic treatments for skin and hair, delivered with professional care and expertise.</p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <a href="#contact" class="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 px-8 rounded-lg transition duration-300">
+            Book Appointment
+          </a>
+          <a href="#services" class="bg-white hover:bg-gray-100 text-gray-800 font-semibold py-3 px-8 rounded-lg transition duration-300">
+            Explore Services
+          </a>
+        </div>
+      </div>
+    </div>
+    
+
+    <div class="container mx-auto py-16 px-4 md:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-xl shadow-md p-6 text-center" data-aos="fade-up" data-aos-delay="100">
+          <div class="bg-emerald-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-certificate text-emerald-500 text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Certified Experts</h3>
+          <p class="text-gray-600">Our doctors and practitioners have years of experience in aesthetic medicine.</p>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-md p-6 text-center" data-aos="fade-up" data-aos-delay="200">
+          <div class="bg-emerald-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-technology text-emerald-500 text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Advanced Technology</h3>
+          <p class="text-gray-600">We use the latest medical-grade technology for all our treatments.</p>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-md p-6 text-center" data-aos="fade-up" data-aos-delay="300">
+          <div class="bg-emerald-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-smile-beam text-emerald-500 text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Satisfied Clients</h3>
+          <p class="text-gray-600">Hundreds of happy clients with visible, long-lasting results.</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="bg-gray-100 py-16">
+      <div class="container mx-auto px-4 md:px-6">
+        <div class="text-center mb-12" data-aos="fade-up">
+          <h2 class="text-3xl font-bold mb-2">Our Featured Services</h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">Discover our most popular treatments that deliver remarkable results.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 service-card" data-aos="fade-up" data-aos-delay="100">
+            <img src="https://cdn.pixabay.com/photo/2015/03/12/15/28/woman-670953_1280.jpg" alt="Facial Treatment" class="w-full h-48 object-cover">
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">Advanced Facial Treatments</h3>
+              <p class="text-gray-600 mb-4">Rejuvenate your skin with our specialized facial treatments.</p>
+              <a href="#services" class="text-emerald-500 font-semibold flex items-center">
+                Learn more <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 service-card" data-aos="fade-up" data-aos-delay="200">
+            <img src="https://cdn.pixabay.com/photo/2016/11/23/17/56/laser-hair-removal-1854037_1280.jpg" alt="Laser Treatment" class="w-full h-48 object-cover">
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">Laser Skin Treatments</h3>
+              <p class="text-gray-600 mb-4">Target specific skin concerns with our advanced laser technology.</p>
+              <a href="#services" class="text-emerald-500 font-semibold flex items-center">
+                Learn more <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 service-card" data-aos="fade-up" data-aos-delay="300">
+            <img src="https://cdn.pixabay.com/photo/2016/10/22/20/55/hairdresser-1761869_1280.jpg" alt="Hair Treatment" class="w-full h-48 object-cover">
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">Hair Restoration</h3>
+              <p class="text-gray-600 mb-4">Regain your confidence with our hair loss treatments.</p>
+              <a href="#services" class="text-emerald-500 font-semibold flex items-center">
+                Learn more <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section id="about" class="py-20">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="text-center mb-12" data-aos="fade-up">
+        <h2 class="text-3xl font-bold mb-2">About Us</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">Get to know our clinic and our expert team.</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div data-aos="fade-right">
+          <img src="https://cdn.pixabay.com/photo/2017/08/06/22/52/doctor-2597202_1280.jpg" alt="Doctor" class="rounded-lg shadow-lg w-full">
+        </div>
+        
+        <div data-aos="fade-left">
+          <h3 class="text-2xl font-bold mb-4">Dr. Sarah Johnson</h3>
+          <p class="text-gray-700 mb-4">Medical Director & Aesthetic Specialist</p>
+          <div class="flex mb-6">
+            <span class="bg-emerald-100 text-emerald-800 text-sm font-medium mr-2 px-3 py-1 rounded">MD</span>
+            <span class="bg-emerald-100 text-emerald-800 text-sm font-medium mr-2 px-3 py-1 rounded">Dermatology</span>
+            <span class="bg-emerald-100 text-emerald-800 text-sm font-medium px-3 py-1 rounded">15+ Years Experience</span>
+          </div>
+          <p class="text-gray-600 mb-6">
+            Dr. Johnson is a board-certified dermatologist with specialized training in aesthetic medicine. With over 15 years of experience, she has helped thousands of patients achieve their skin and hair goals. Her expertise in the latest treatment technologies and techniques ensures that every client receives personalized, effective care.
+          </p>
+          <div class="border-l-4 border-emerald-500 pl-4 italic text-gray-700 mb-6">
+            "My mission is to help each client look and feel their best by providing honest advice, exceptional care, and treatments that deliver natural-looking results."
+          </div>
+          <div class="flex space-x-4">
+            <a href="javascript:void(0)" class="text-blue-600 hover:text-blue-800">
+              <i class="fab fa-linkedin fa-lg"></i>
+            </a>
+            <a href="javascript:void(0)" class="text-blue-400 hover:text-blue-600">
+              <i class="fab fa-twitter fa-lg"></i>
+            </a>
+            <a href="javascript:void(0)" class="text-indigo-600 hover:text-indigo-800">
+              <i class="fab fa-facebook fa-lg"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-16" data-aos="fade-up">
+        <h3 class="text-2xl font-bold mb-6">Our Clinic's Story</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div>
+            <p class="text-gray-600 mb-4">
+              Founded in 2015, BeautyMed was established with a vision to provide advanced aesthetic treatments in a comfortable, medical-grade environment. What began as a small practice has grown into a trusted clinic serving clients from across the region.
+            </p>
+            <p class="text-gray-600">
+              We believe that looking good leads to feeling good, which is why we take a holistic approach to aesthetic medicine. Our treatments are designed to enhance your natural beauty while addressing specific concerns, helping you achieve long-lasting results.
+            </p>
+          </div>
+          <div>
+            <p class="text-gray-600 mb-4">
+              Our clinic combines the precision of medical science with the art of aesthetics. We continuously invest in training and technology to ensure we offer the most effective, evidence-based treatments available.
+            </p>
+            <p class="text-gray-600">
+              Client safety and satisfaction are our top priorities. We take the time to understand your concerns and goals, creating personalized treatment plans that work for your unique needs and lifestyle.
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-16" data-aos="fade-up">
+        <h3 class="text-2xl font-bold mb-6">Our Team</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white rounded-lg shadow p-6 text-center">
+            <img src="https://cdn.pixabay.com/photo/2016/11/29/13/14/attractive-1869761_1280.jpg" alt="Team Member" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover">
+            <h4 class="text-lg font-bold">Emma Wilson</h4>
+            <p class="text-gray-600">Aesthetic Nurse</p>
+          </div>
+          
+          <div class="bg-white rounded-lg shadow p-6 text-center">
+            <img src="https://cdn.pixabay.com/photo/2017/08/01/08/29/woman-2563491_1280.jpg" alt="Team Member" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover">
+            <h4 class="text-lg font-bold">Dr. Michael Chen</h4>
+            <p class="text-gray-600">Hair Specialist</p>
+          </div>
+          
+          <div class="bg-white rounded-lg shadow p-6 text-center">
+            <img src="https://cdn.pixabay.com/photo/2017/02/16/23/10/smile-2072907_1280.jpg" alt="Team Member" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover">
+            <h4 class="text-lg font-bold">Jessica Taylor</h4>
+            <p class="text-gray-600">Laser Technician</p>
+          </div>
+          
+          <div class="bg-white rounded-lg shadow p-6 text-center">
+            <img src="https://cdn.pixabay.com/photo/2016/11/21/12/42/beard-1845166_1280.jpg" alt="Team Member" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover">
+            <h4 class="text-lg font-bold">David Patel</h4>
+            <p class="text-gray-600">Clinic Manager</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section id="services" class="py-20 bg-gray-100">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="text-center mb-12" data-aos="fade-up">
+        <h2 class="text-3xl font-bold mb-2">Our Services</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">Comprehensive range of advanced treatments for skin and hair.</p>
+      </div>
+      
+      <div class="mb-10">
+        <div class="flex justify-center">
+          <button id="skin-tab" class="service-tab py-2 px-6 border-b-2 border-emerald-500 text-emerald-500 font-semibold">
+            Skin Treatments
+          </button>
+          <button id="hair-tab" class="service-tab py-2 px-6 border-b-2 border-gray-200 text-gray-500 font-semibold">
+            Hair Treatments
+          </button>
+        </div>
+      </div>
+      
+      <div id="skin-treatments" class="service-content">
+        <div class="grid grid-cols-1 gap-4">
+          <div class="bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up">
+            <div class="accordion-header cursor-pointer flex justify-between items-center p-5">
+              <h3 class="text-lg font-semibold">Advanced Facial Treatments</h3>
+              <i class="fas fa-chevron-down accordion-icon text-emerald-500"></i>
+            </div>
+            <div class="accordion-content bg-gray-50 px-5 pb-5">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                <div>
+                  <h4 class="font-medium text-emerald-600">Description</h4>
+                  <p class="text-gray-600 mt-2">Customized facial treatments to address specific skin concerns including aging, acne, pigmentation, and more.</p>
+                </div>
+                <div>
+                  <h4 class="font-medium text-emerald-600">Duration</h4>
+                  <p class="text-gray-600 mt-2">60-90 minutes</p>
+                </div>
+                <div>
+                  <h4 class="font-medium text-emerald-600">Price</h4>
+                  <p class="text-gray-600 mt-2">From $120</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+            <div class="accordion-header cursor-pointer flex justify-between items-center p-5">
+              <h3 class="text-lg font-semibold">Chemical Peels</h3>
+              <i class="fas fa-chevron-down accordion-icon text-emerald-500"></i>
+            </div>
+            <div class="accordion-content bg-gray-50 px-5 pb-5">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                <div>
+                  <h4 class="font-medium text-emerald-600">Description</h4>
+                  <p class="text-gray-600 mt-2">Varying strengths of peels to exfoliate skin, improve texture, reduce fine lines and address pigmentation.</p>
+                </div>
+                <div>
+                  <h4 class="font-medium text-emerald-600">Duration</h4>
+                  <p class="text-gray-600 mt-2">30-45 minutes</p>
+                </div>
+                <div>
+                  <h4 class="font-medium text-emerald-600">Price</h4>
+                  <p class="text-gray-600 mt-2">From $90</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+            <div class="accordion-header cursor-pointer flex justify-between items-center p-5">
+              <h3 class="text-lg font-semibold">Laser Skin Rejuvenation</h3>
+              <i class="fas fa-chevron-down accordion-icon text-emerald-500"></i>
+            </div>
+            <div class="accordion-content bg-gray-50 px-5 pb-5">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                <div>
+                  <h4 class="font-medium text-emerald-600">Description</h4>
+                  <p class="text-gray-600 mt-2">Non-invasive laser treatments to improve skin tone, texture, reduce wrinkles and stimulate collagen production.</p>
+                </div>
+                <div>
+                  <h4 class="font-medium text-emerald-600">Duration</h4>
+                  <p class="text-gray-600 mt-2">45-60 minutes</p>
+                </div>
+                <div>
+                  <h4 class="font-medium text-emerald-600">Price</h4>
+                  <p class="text-gray-600 mt-2">From $250</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+            <div class="accordion-header cursor-pointer flex justify-between items-center p-5">
+              <h3 class="text-lg font-semibold">Microneedling</h3>
+              <i class="fas fa-chevron-down accordion-icon text-emerald-500"></i>
+            </div>
+            <div class="accordion-content bg-gray-50 px-5 pb-5">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                <div>
+                  <h4 class="font-medium text-emerald-600">Description</h4>
+                  <p class="text-gray-600 mt-2">Collagen induction therapy that improves skin texture, reduces scars, fine lines and wrinkles.</p>
+                </div>
+                <div>
+                  <h4 class="font-medium text-emerald-600">Duration</h4>
+                  <p class="text-gray-600 mt-2">60 minutes</p>
+                </div>
+                <div>
+                  <h4 class="font-medium text-emerald-600">Price</h4>
+                  <p class="text-gray-600 mt-2">From $180</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="400">
+            <div class="accordion-header cursor-pointer flex justify-between items-center p-5">
+              <h3 class="text-lg font-semibold">Dermal Fillers</h3>
+              <i class="fas fa-chevron-down accordion-icon text-emerald-500"></i>
+            </div>
+            <div class="accordion-content bg-gray-50 px-5 pb-5">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                <div>
+                  <h4 class="font-medium text-emerald-600">Description</h4>
+                  <p class="text-gray-600 mt-2">Injectable treatments to restore volume, smooth lines and enhance facial contours.</p>
+                </div>
+                <div>
+                  <h4 class="font-medium text-emerald-600">Duration</h4>
+                  <p class="text-gray-600 mt-2">30-45 minutes</p>
+                </div>
+                <div>
+                  <h4 class="font-medium text-emerald-600">Price</h4>
+                  <p class="text-gray-600 mt-2">From $350</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div id="hair-treatments" class="service-content hidden">
+        <div class="grid grid-cols-1 gap-4">
+          <div class="bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up">
+            <div class="accordion-header cursor-pointer flex justify-between items-center p-5">
+              <h3 class="text-lg font-semibold">PRP Hair Restoration</h3>
+              <i class="fas fa-chevron-down accordion-icon text-emerald-500"></i>
+            </div>
+            <div class="accordion-content bg-gray-50 px-5 pb-5">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                <div>
+                  <h4 class="font-medium text-emerald-600">Description</h4>
+                  <p class="text-gray-600 mt-2">Platelet-rich plasma therapy stimulates hair follicles to promote hair growth and reduce hair loss.</p>
+                </div>
+                <div>
+                  <h4 class="font-medium text-emerald-600">Duration</h4>
+                  <p class="text-gray-600 mt-2">60 minutes</p>
+                </div>
+                <div>
+                  <h4 class="font-medium text-emerald-600">Price</h4>
+                  <p class="text-gray-600 mt-2">From $400</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+            <div class="accordion-header cursor-pointer flex justify-between items-center p-5">
+              <h3 class="text-lg font-semibold">Laser Hair Therapy</h3>
+              <i class="fas fa-chevron-down accordion-icon text-emerald-500"></i>
+            </div>
+            <div class="accordion-content bg-gray-50 px-5 pb-5">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                <div>
+                  <h4 class="font-medium text-emerald-600">Description</h4>
+                  <p class="text-gray-600 mt-2">Low-level laser therapy to increase blood flow to the scalp and stimulate hair follicles for thicker, healthier hair.</p>
+                </div>
+                <div>
+                  <h4 class="font-medium text-emerald-600">Duration</h4>
+                  <p class="text-gray-600 mt-2">30 minutes</p>
+                </div>
+                <div>
+                  <h4 class="font-medium text-emerald-600">Price</h4>
+                  <p class="text-gray-600 mt-2">From $150</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+            <div class="accordion-header cursor-pointer flex justify-between items-center p-5">
+              <h3 class="text-lg font-semibold">Mesotherapy for Hair</h3>
+              <i class="fas fa-chevron-down accordion-icon text-emerald-500"></i>
+            </div>
+            <div class="accordion-content bg-gray-50 px-5 pb-5">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                <div>
+                  <h4 class="font-medium text-emerald-600">Description</h4>
+                  <p class="text-gray-600 mt-2">Microinjections of vitamins, minerals, and nutrients to nourish the scalp and promote hair growth.</p>
+                </div>
+                <div>
+                  <h4 class="font-medium text-emerald-600">Duration</h4>
+                  <p class="text-gray-600 mt-2">45 minutes</p>
+                </div>
+                <div>
+                  <h4 class="font-medium text-emerald-600">Price</h4>
+                  <p class="text-gray-600 mt-2">From $220</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+            <div class="accordion-header cursor-pointer flex justify-between items-center p-5">
+              <h3 class="text-lg font-semibold">Hair Loss Consultation</h3>
+              <i class="fas fa-chevron-down accordion-icon text-emerald-500"></i>
+            </div>
+            <div class="accordion-content bg-gray-50 px-5 pb-5">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                <div>
+                  <h4 class="font-medium text-emerald-600">Description</h4>
+                  <p class="text-gray-600 mt-2">Comprehensive assessment of hair and scalp health with personalized treatment recommendations.</p>
+                </div>
+                <div>
+                  <h4 class="font-medium text-emerald-600">Duration</h4>
+                  <p class="text-gray-600 mt-2">45 minutes</p>
+                </div>
+                <div>
+                  <h4 class="font-medium text-emerald-600">Price</h4>
+                  <p class="text-gray-600 mt-2">$80</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section id="gallery" class="py-20">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="text-center mb-12" data-aos="fade-up">
+        <h2 class="text-3xl font-bold mb-2">Results Gallery</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">See the transformative results our clients have experienced.</p>
+      </div>
+      
+      <div class="mb-10 flex justify-center">
+        <div class="inline-flex rounded-md shadow">
+          <button class="gallery-filter active py-2 px-4 bg-emerald-500 text-white rounded-l-md">All</button>
+          <button class="gallery-filter py-2 px-4 bg-white text-gray-700">Skin</button>
+          <button class="gallery-filter py-2 px-4 bg-white text-gray-700">Hair</button>
+          <button class="gallery-filter py-2 px-4 bg-white text-gray-700 rounded-r-md">Clinic</button>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div class="gallery-item skin" data-aos="fade-up">
+          <a href="https://cdn.pixabay.com/photo/2018/05/03/08/50/side-by-side-3371109_1280.jpg" data-lightbox="gallery" data-title="Facial Rejuvenation - Before & After">
+            <div class="relative overflow-hidden rounded-lg shadow-md gallery-img">
+              <img src="https://cdn.pixabay.com/photo/2018/05/03/08/50/side-by-side-3371109_1280.jpg" alt="Before and After" class="w-full h-60 object-cover">
+              <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                <p class="text-white text-sm">Facial Rejuvenation</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        
+        <div class="gallery-item skin" data-aos="fade-up" data-aos-delay="100">
+          <a href="https://cdn.pixabay.com/photo/2016/11/18/00/22/woman-1832746_1280.jpg" data-lightbox="gallery" data-title="Skin Resurfacing - After Treatment">
+            <div class="relative overflow-hidden rounded-lg shadow-md gallery-img">
+              <img src="https://cdn.pixabay.com/photo/2016/11/18/00/22/woman-1832746_1280.jpg" alt="After Treatment" class="w-full h-60 object-cover">
+              <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                <p class="text-white text-sm">Skin Resurfacing</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        
+        <div class="gallery-item hair" data-aos="fade-up" data-aos-delay="200">
+          <a href="https://cdn.pixabay.com/photo/2016/11/21/15/58/beard-1846167_1280.jpg" data-lightbox="gallery" data-title="Hair Restoration - After 3 Treatments">
+            <div class="relative overflow-hidden rounded-lg shadow-md gallery-img">
+              <img src="https://cdn.pixabay.com/photo/2016/11/21/15/58/beard-1846167_1280.jpg" alt="Hair Treatment" class="w-full h-60 object-cover">
+              <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                <p class="text-white text-sm">Hair Restoration</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        
+        <div class="gallery-item clinic" data-aos="fade-up" data-aos-delay="300">
+          <a href="https://cdn.pixabay.com/photo/2017/03/14/03/20/massage-therapy-2141808_1280.jpg" data-lightbox="gallery" data-title="Our Treatment Room">
+            <div class="relative overflow-hidden rounded-lg shadow-md gallery-img">
+              <img src="https://cdn.pixabay.com/photo/2017/03/14/03/20/massage-therapy-2141808_1280.jpg" alt="Treatment Room" class="w-full h-60 object-cover">
+              <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                <p class="text-white text-sm">Treatment Room</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        
+        <div class="gallery-item clinic" data-aos="fade-up" data-aos-delay="400">
+          <a href="https://cdn.pixabay.com/photo/2021/10/11/13/12/interior-design-6700233_1280.jpg" data-lightbox="gallery" data-title="Our Reception Area">
+            <div class="relative overflow-hidden rounded-lg shadow-md gallery-img">
+              <img src="https://cdn.pixabay.com/photo/2021/10/11/13/12/interior-design-6700233_1280.jpg" alt="Reception" class="w-full h-60 object-cover">
+              <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                <p class="text-white text-sm">Reception Area</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        
+        <div class="gallery-item skin" data-aos="fade-up" data-aos-delay="500">
+          <a href="https://cdn.pixabay.com/photo/2015/10/12/15/13/woman-984294_1280.jpg" data-lightbox="gallery" data-title="Chemical Peel - After Results">
+            <div class="relative overflow-hidden rounded-lg shadow-md gallery-img">
+              <img src="https://cdn.pixabay.com/photo/2015/10/12/15/13/woman-984294_1280.jpg" alt="Chemical Peel Results" class="w-full h-60 object-cover">
+              <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                <p class="text-white text-sm">Chemical Peel</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        
+        <div class="gallery-item clinic" data-aos="fade-up" data-aos-delay="600">
+          <a href="https://cdn.pixabay.com/photo/2015/01/28/22/20/lobby-615313_1280.jpg" data-lightbox="gallery" data-title="Clinic Waiting Area">
+            <div class="relative overflow-hidden rounded-lg shadow-md gallery-img">
+              <img src="https://cdn.pixabay.com/photo/2015/01/28/22/20/lobby-615313_1280.jpg" alt="Waiting Area" class="w-full h-60 object-cover">
+              <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                <p class="text-white text-sm">Waiting Area</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        
+        <div class="gallery-item hair" data-aos="fade-up" data-aos-delay="700">
+          <a href="https://cdn.pixabay.com/photo/2014/07/31/23/49/woman-407168_1280.jpg" data-lightbox="gallery" data-title="Hair Treatment - Before & After">
+            <div class="relative overflow-hidden rounded-lg shadow-md gallery-img">
+              <img src="https://cdn.pixabay.com/photo/2014/07/31/23/49/woman-407168_1280.jpg" alt="Hair Treatment" class="w-full h-60 object-cover">
+              <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                <p class="text-white text-sm">Hair Treatment</p>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section id="testimonials" class="py-20 bg-gray-100">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="text-center mb-12" data-aos="fade-up">
+        <h2 class="text-3xl font-bold mb-2">Client Testimonials</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">Read what our satisfied clients have to say about their experience.</p>
+      </div>
+      
+      <div class="testimonial-slider">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="bg-white rounded-xl shadow-md p-6 testimonial-card" data-aos="fade-up">
+            <div class="flex items-center mb-4">
+              <img src="https://cdn.pixabay.com/photo/2018/04/27/03/50/portrait-3353699_1280.jpg" alt="Client" class="w-12 h-12 rounded-full object-cover mr-4">
+              <div>
+                <h4 class="font-bold">Sarah Thompson</h4>
+                <div class="flex text-yellow-400">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="text-gray-600 italic">
+              "I've been struggling with acne scars for years and tried everything. After just three treatments at BeautyMed, I've seen amazing results. Dr. Johnson really understands skin and created a personalized treatment plan for me. I'm so grateful!"
+            </p>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-md p-6 testimonial-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="flex items-center mb-4">
+              <img src="https://cdn.pixabay.com/photo/2016/11/21/12/42/beard-1845166_1280.jpg" alt="Client" class="w-12 h-12 rounded-full object-cover mr-4">
+              <div>
+                <h4 class="font-bold">Robert Garcia</h4>
+                <div class="flex text-yellow-400">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star-half-alt"></i>
+                </div>
+              </div>
+            </div>
+            <p class="text-gray-600 italic">
+              "As a man in my 40s, I was hesitant to try aesthetic treatments but was concerned about my receding hairline. The PRP treatment has made a noticeable difference, and the staff made me feel comfortable throughout the whole process."
+            </p>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-md p-6 testimonial-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="flex items-center mb-4">
+              <img src="https://cdn.pixabay.com/photo/2017/08/06/15/07/woman-2593366_1280.jpg" alt="Client" class="w-12 h-12 rounded-full object-cover mr-4">
+              <div>
+                <h4 class="font-bold">Jennifer Lee</h4>
+                <div class="flex text-yellow-400">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="text-gray-600 italic">
+              "The laser skin rejuvenation treatment has taken years off my face! The clinic is so clean and modern, and the staff is incredibly professional. I've recommended BeautyMed to all my friends."
+            </p>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-md p-6 testimonial-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="flex items-center mb-4">
+              <img src="https://cdn.pixabay.com/photo/2019/11/03/20/11/portrait-4599553_1280.jpg" alt="Client" class="w-12 h-12 rounded-full object-cover mr-4">
+              <div>
+                <h4 class="font-bold">Michael Chen</h4>
+                <div class="flex text-yellow-400">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="far fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="text-gray-600 italic">
+              "I had my first microneedling session last month and already see improvements in my skin texture. The procedure was explained clearly, and the recovery was much easier than I expected. Looking forward to my next session!"
+            </p>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-md p-6 testimonial-card" data-aos="fade-up" data-aos-delay="400">
+            <div class="flex items-center mb-4">
+              <img src="https://cdn.pixabay.com/photo/2018/02/21/15/06/woman-3170568_1280.jpg" alt="Client" class="w-12 h-12 rounded-full object-cover mr-4">
+              <div>
+                <h4 class="font-bold">Emma Williams</h4>
+                <div class="flex text-yellow-400">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="text-gray-600 italic">
+              "I've been getting treatments at BeautyMed for over a year now, and I'm consistently impressed with their knowledge and results. The booking process is easy, and they always follow up after treatments."
+            </p>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-md p-6 testimonial-card" data-aos="fade-up" data-aos-delay="500">
+            <div class="flex items-center mb-4">
+              <img src="https://cdn.pixabay.com/photo/2016/11/29/09/38/adult-1868750_1280.jpg" alt="Client" class="w-12 h-12 rounded-full object-cover mr-4">
+              <div>
+                <h4 class="font-bold">David Patel</h4>
+                <div class="flex text-yellow-400">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star-half-alt"></i>
+                </div>
+              </div>
+            </div>
+            <p class="text-gray-600 italic">
+              "After trying several clinics for my hair loss issues, BeautyMed is the only place I've seen real results. The combination therapy they recommended has made a significant difference, and the price was reasonable for the quality of care."
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section id="contact" class="py-20">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="text-center mb-12" data-aos="fade-up">
+        <h2 class="text-3xl font-bold mb-2">Contact & Appointment</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">Get in touch with us or book your consultation today.</p>
+      </div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div data-aos="fade-right">
+          <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+            <h3 class="text-xl font-bold mb-4">Contact Information</h3>
+            <div class="space-y-4">
+              <div class="flex items-start">
+                <div class="bg-emerald-100 rounded-full p-3 mr-4">
+                  <i class="fas fa-map-marker-alt text-emerald-500"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold">Address</h4>
+                  <p class="text-gray-600">123 Beauty Avenue, Suite 200<br>New York, NY 10001</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start">
+                <div class="bg-emerald-100 rounded-full p-3 mr-4">
+                  <i class="fas fa-phone text-emerald-500"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold">Phone</h4>
+                  <p class="text-gray-600">+1 (212) 555-7890</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start">
+                <div class="bg-emerald-100 rounded-full p-3 mr-4">
+                  <i class="fas fa-envelope text-emerald-500"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold">Email</h4>
+                  <p class="text-gray-600">info@beautymedclinic.com</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start">
+                <div class="bg-emerald-100 rounded-full p-3 mr-4">
+                  <i class="fas fa-clock text-emerald-500"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold">Working Hours</h4>
+                  <p class="text-gray-600">
+                    Monday - Friday: 9am - 7pm<br>
+                    Saturday: 10am - 5pm<br>
+                    Sunday: Closed
+                  </p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="mt-8">
+              <h4 class="font-semibold mb-3">Connect With Us</h4>
+              <div class="flex space-x-4">
+                <a href="javascript:void(0)" class="bg-blue-600 hover:bg-blue-700 text-white w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+                  <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="javascript:void(0)" class="bg-pink-600 hover:bg-pink-700 text-white w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+                  <i class="fab fa-instagram"></i>
+                </a>
+                <a href="javascript:void(0)" class="bg-blue-400 hover:bg-blue-500 text-white w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+                  <i class="fab fa-twitter"></i>
+                </a>
+                <a href="javascript:void(0)" class="bg-green-500 hover:bg-green-600 text-white w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+                  <i class="fab fa-whatsapp"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="rounded-xl overflow-hidden shadow-md h-80">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d387193.3059445135!2d-74.25986613799748!3d40.69714941774136!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2suk!4v1629382240322!5m2!1sen!2suk" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+        
+        <div data-aos="fade-left">
+          <div class="bg-white rounded-xl shadow-md p-6">
+            <h3 class="text-xl font-bold mb-6">Book an Appointment</h3>
+            <form id="appointment-form" class="space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+                  <input type="text" id="name" name="name" class="form-input w-full rounded-md border-gray-300 shadow-sm focus:ring-0" required>
+                </div>
+                
+                <div>
+                  <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Contact Number *</label>
+                  <input type="tel" id="phone" name="phone" class="form-input w-full rounded-md border-gray-300 shadow-sm focus:ring-0" required>
+                </div>
+              </div>
+              
+              <div>
+                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address *</label>
+                <input type="email" id="email" name="email" class="form-input w-full rounded-md border-gray-300 shadow-sm focus:ring-0" required>
+              </div>
+              
+              <div>
+                <label for="service" class="block text-sm font-medium text-gray-700 mb-1">Service Interested In *</label>
+                <select id="service" name="service" class="form-input w-full rounded-md border-gray-300 shadow-sm focus:ring-0" required>
+                  <option value="">Select a service</option>
+                  <optgroup label="Skin Treatments">
+                    <option value="facial">Advanced Facial Treatments</option>
+                    <option value="chemical_peel">Chemical Peels</option>
+                    <option value="laser_skin">Laser Skin Rejuvenation</option>
+                    <option value="microneedling">Microneedling</option>
+                    <option value="fillers">Dermal Fillers</option>
+                  </optgroup>
+                  <optgroup label="Hair Treatments">
+                    <option value="prp">PRP Hair Restoration</option>
+                    <option value="laser_hair">Laser Hair Therapy</option>
+                    <option value="mesotherapy">Mesotherapy for Hair</option>
+                    <option value="consultation">Hair Loss Consultation</option>
+                  </optgroup>
+                </select>
+              </div>
+              
+              <div>
+                <label for="datetime" class="block text-sm font-medium text-gray-700 mb-1">Preferred Date & Time *</label>
+                <input type="text" id="datetime" name="datetime" class="form-input w-full rounded-md border-gray-300 shadow-sm focus:ring-0" placeholder="Select date and time" required>
+              </div>
+              
+              <div>
+                <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Additional Information</label>
+                <textarea id="message" name="message" rows="4" class="form-input w-full rounded-md border-gray-300 shadow-sm focus:ring-0" placeholder="Tell us about your concerns or questions"></textarea>
+              </div>
+              
+              <div class="flex items-center">
+                <input type="checkbox" id="terms" name="terms" class="h-4 w-4 text-emerald-500 border-gray-300 rounded focus:ring-0" required>
+                <label for="terms" class="ml-2 block text-sm text-gray-700">
+                  I agree to the <a href="javascript:void(0)" class="text-emerald-500 hover:text-emerald-600">Terms & Conditions</a> and <a href="javascript:void(0)" class="text-emerald-500 hover:text-emerald-600">Privacy Policy</a>
+                </label>
+              </div>
+              
+              <div>
+                <button type="submit" id="submit-btn" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 px-4 rounded-lg transition duration-300">
+                  Book Appointment
+                </button>
+              </div>
+            </form>
+          </div>
+          
+          <div class="mt-8 flex justify-center">
+            <a href="https://wa.me/12125557890" target="_blank" class="flex items-center justify-center space-x-2 bg-green-500 hover:bg-green-600 text-white py-3 px-6 rounded-lg transition duration-300">
+              <i class="fab fa-whatsapp text-xl"></i>
+              <span>Chat with us on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <footer class="bg-gray-900 text-white pt-12 pb-8">
+    <div class="container mx-auto px-4 md:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center space-x-2 mb-4">
+            <i class="fas fa-clinic-medical text-emerald-400 text-2xl"></i>
+            <span class="text-xl font-bold">BeautyMed</span>
+          </div>
+          <p class="text-gray-400 mb-6">
+            Professional aesthetic treatments for skin and hair, delivered with care and expertise.
+          </p>
+          <div class="flex space-x-4">
+            <a href="javascript:void(0)" class="text-gray-400 hover:text-emerald-400 transition duration-300">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="javascript:void(0)" class="text-gray-400 hover:text-emerald-400 transition duration-300">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="javascript:void(0)" class="text-gray-400 hover:text-emerald-400 transition duration-300">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="javascript:void(0)" class="text-gray-400 hover:text-emerald-400 transition duration-300">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+          <ul class="space-y-2">
+            <li><a href="#home" class="text-gray-400 hover:text-emerald-400 transition duration-300">Home</a></li>
+            <li><a href="#about" class="text-gray-400 hover:text-emerald-400 transition duration-300">About Us</a></li>
+            <li><a href="#services" class="text-gray-400 hover:text-emerald-400 transition duration-300">Services</a></li>
+            <li><a href="#gallery" class="text-gray-400 hover:text-emerald-400 transition duration-300">Gallery</a></li>
+            <li><a href="#testimonials" class="text-gray-400 hover:text-emerald-400 transition duration-300">Testimonials</a></li>
+            <li><a href="#contact" class="text-gray-400 hover:text-emerald-400 transition duration-300">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Services</h4>
+          <ul class="space-y-2">
+            <li><a href="#services" class="text-gray-400 hover:text-emerald-400 transition duration-300">Facial Treatments</a></li>
+            <li><a href="#services" class="text-gray-400 hover:text-emerald-400 transition duration-300">Chemical Peels</a></li>
+            <li><a href="#services" class="text-gray-400 hover:text-emerald-400 transition duration-300">Laser Treatments</a></li>
+            <li><a href="#services" class="text-gray-400 hover:text-emerald-400 transition duration-300">Hair Restoration</a></li>
+            <li><a href="#services" class="text-gray-400 hover:text-emerald-400 transition duration-300">Dermal Fillers</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Contact Us</h4>
+          <ul class="space-y-4">
+            <li class="flex items-start">
+              <i class="fas fa-map-marker-alt mt-1 mr-3 text-emerald-400"></i>
+              <span>123 Beauty Avenue, Suite 200<br>New York, NY 10001</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-phone mr-3 text-emerald-400"></i>
+              <span>+1 (212) 555-7890</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-envelope mr-3 text-emerald-400"></i>
+              <span>info@beautymedclinic.com</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <hr class="border-gray-800 my-8">
+      
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-500 text-sm mb-4 md:mb-0">© 2025 BeautyMed. All rights reserved.</p>
+        <div class="flex space-x-6">
+          <a href="javascript:void(0)" class="text-gray-500 hover:text-emerald-400 text-sm">Privacy Policy</a>
+          <a href="javascript:void(0)" class="text-gray-500 hover:text-emerald-400 text-sm">Terms of Service</a>
+          <a href="javascript:void(0)" class="text-gray-500 hover:text-emerald-400 text-sm">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+  <button id="scroll-to-top" class="fixed bottom-6 right-6 bg-emerald-500 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 z-50">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+  
+  <div id="success-modal" class="fixed inset-0 flex items-center justify-center z-50 hidden">
+    <div class="fixed inset-0 bg-black bg-opacity-50"></div>
+    <div class="bg-white rounded-lg p-8 max-w-md w-full relative z-10">
+      <div class="text-center">
+        <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-green-100 mb-6">
+          <i class="fas fa-check text-2xl text-green-500"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-2">Appointment Request Received</h3>
+        <p class="text-gray-600 mb-6">
+          Thank you for booking with us. We will contact you shortly to confirm your appointment.
+        </p>
+        <button id="close-modal" class="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-2 px-4 rounded-lg transition duration-300">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  
+  <script id="app-script">
+    document.addEventListener('DOMContentLoaded', function() {
+      AOS.init({
+        duration: 800,
+        easing: 'ease-in-out',
+        once: true
+      });
+      
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const closeMenuBtn = document.getElementById('close-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const overlay = document.getElementById('overlay');
+      
+      mobileMenuBtn.addEventListener('click', function() {
+        mobileMenu.classList.add('open');
+        overlay.classList.remove('hidden');
+      });
+      
+      closeMenuBtn.addEventListener('click', function() {
+        mobileMenu.classList.remove('open');
+        overlay.classList.add('hidden');
+      });
+      
+      overlay.addEventListener('click', function() {
+        mobileMenu.classList.remove('open');
+        overlay.classList.add('hidden');
+      });
+      
+      const mobileLinks = mobileMenu.querySelectorAll('a');
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          mobileMenu.classList.remove('open');
+          overlay.classList.add('hidden');
+        });
+      });
+      
+      flatpickr("#datetime", {
+        enableTime: true,
+        dateFormat: "Y-m-d H:i",
+        minDate: "today",
+        minTime: "09:00",
+        maxTime: "19:00",
+        disableMobile: "true"
+      });
+      
+      const skinTab = document.getElementById('skin-tab');
+      const hairTab = document.getElementById('hair-tab');
+      const skinTreatments = document.getElementById('skin-treatments');
+      const hairTreatments = document.getElementById('hair-treatments');
+      
+      skinTab.addEventListener('click', function() {
+        skinTab.classList.add('border-emerald-500', 'text-emerald-500');
+        hairTab.classList.remove('border-emerald-500', 'text-emerald-500');
+        skinTab.classList.remove('border-gray-200', 'text-gray-500');
+        hairTab.classList.add('border-gray-200', 'text-gray-500');
+        skinTreatments.classList.remove('hidden');
+        hairTreatments.classList.add('hidden');
+      });
+      
+      hairTab.addEventListener('click', function() {
+        hairTab.classList.add('border-emerald-500', 'text-emerald-500');
+        skinTab.classList.remove('border-emerald-500', 'text-emerald-500');
+        hairTab.classList.remove('border-gray-200', 'text-gray-500');
+        skinTab.classList.add('border-gray-200', 'text-gray-500');
+        hairTreatments.classList.remove('hidden');
+        skinTreatments.classList.add('hidden');
+      });
+      
+      const accordionHeaders = document.querySelectorAll('.accordion-header');
+      accordionHeaders.forEach(header => {
+        header.addEventListener('click', function() {
+          const parent = this.parentElement;
+          parent.classList.toggle('accordion-open');
+        });
+      });
+      
+
+      const galleryFilters = document.querySelectorAll('.gallery-filter');
+      const galleryItems = document.querySelectorAll('.gallery-item');
+      
+      galleryFilters.forEach(filter => {
+        filter.addEventListener('click', function() {
+          galleryFilters.forEach(f => f.classList.remove('active', 'bg-emerald-500', 'text-white'));
+          galleryFilters.forEach(f => f.classList.add('bg-white', 'text-gray-700'));
+          this.classList.add('active', 'bg-emerald-500', 'text-white');
+          this.classList.remove('bg-white', 'text-gray-700');
+          
+          const category = this.textContent.toLowerCase();
+          
+          galleryItems.forEach(item => {
+            if (category === 'all') {
+              item.style.display = 'block';
+            } else {
+              if (item.classList.contains(category)) {
+                item.style.display = 'block';
+              } else {
+                item.style.display = 'none';
+              }
+            }
+          });
+        });
+      });
+      
+      const scrollToTopBtn = document.getElementById('scroll-to-top');
+      
+      window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 300) {
+          scrollToTopBtn.classList.remove('opacity-0', 'invisible');
+          scrollToTopBtn.classList.add('opacity-100', 'visible');
+        } else {
+          scrollToTopBtn.classList.remove('opacity-100', 'visible');
+          scrollToTopBtn.classList.add('opacity-0', 'invisible');
+        }
+      });
+      
+      scrollToTopBtn.addEventListener('click', function() {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+      
+      const appointmentForm = document.getElementById('appointment-form');
+      const successModal = document.getElementById('success-modal');
+      const closeModal = document.getElementById('close-modal');
+      
+      const formFields = appointmentForm.querySelectorAll('input, select, textarea');
+      
+      formFields.forEach(field => {
+        if (field.type !== 'checkbox') {
+          const savedValue = localStorage.getItem(beautymed_${field.id});
+          if (savedValue) field.value = savedValue;
+        }
+      });
+      
+      formFields.forEach(field => {
+        field.addEventListener('change', function() {
+          if (field.type === 'checkbox') return;
+          localStorage.setItem(beautymed_${field.id}, field.value);
+        });
+      });
+      
+      appointmentForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        let isValid = true;
+        const requiredFields = appointmentForm.querySelectorAll('[required]');
+        
+        requiredFields.forEach(field => {
+          if (!field.value.trim()) {
+            field.classList.add('border-red-500');
+            isValid = false;
+          } else {
+            field.classList.remove('border-red-500');
+          }
+        });
+        
+        if (!isValid) return;
+        
+        const submitBtn = document.getElementById('submit-btn');
+        const originalBtnText = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn
