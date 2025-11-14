@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Clarity Dermatology & Trichology Clinic</title>
+    <link rel="stylesheet" href="/global.css">
+    <script src="/index.js"></script>
     <!-- Load Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Configure Tailwind for Inter font and custom colors -->
@@ -24,19 +26,17 @@
         }
     </script>
     <style>
-        /* Set Inter as default font */
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        /* @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
         
-        /* Ensure smooth scrolling and clean body */
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #F7F9FB; /* light-bg */
-            padding-top: 4rem; /* Space for fixed header */
+            background-color: #F7F9FB; 
+            padding-top: 4rem; 
         }
         
         .page-section {
             display: none;
-            min-height: calc(100vh - 4rem); /* Full height minus header */
+            min-height: calc(100vh - 4rem); 
         }
         .page-section.active {
             display: block;
@@ -48,7 +48,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Custom style for the appointment button (touch target) */
         .cta-button {
             transition: all 0.3s ease;
         }
@@ -57,7 +56,6 @@
             box-shadow: 0 4px 15px rgba(0, 128, 128, 0.4);
         }
         
-        /* Style for the gallery items */
         .gallery-item {
             aspect-ratio: 1 / 1;
             object-fit: cover;
@@ -67,7 +65,7 @@
         .gallery-item:hover {
             transform: scale(1.05);
             z-index: 10;
-        }
+        } */
     </style>
 </head>
 <body class="text-gray-800">
@@ -433,75 +431,63 @@
 
 
     <script>
-        // --- Page Navigation Logic ---
-        function showPage(pageId) {
-            const sections = document.querySelectorAll('.page-section');
-            sections.forEach(section => {
-                section.classList.remove('active');
-            });
-            document.getElementById(pageId).classList.add('active');
+        // function showPage(pageId) {
+        //     const sections = document.querySelectorAll('.page-section');
+        //     sections.forEach(section => {
+        //         section.classList.remove('active');
+        //     });
+        //     document.getElementById(pageId).classList.add('active');
             
-            // Update active link styling
-            const navLinks = document.querySelectorAll('.nav-link');
-            navLinks.forEach(link => {
-                link.classList.remove('text-primary-teal', 'font-bold');
-                link.classList.add('text-gray-600', 'font-medium');
-                if (link.getAttribute('data-page') === pageId) {
-                    link.classList.add('text-primary-teal', 'font-bold');
-                    link.classList.remove('text-gray-600', 'font-medium');
-                }
-            });
+        //     const navLinks = document.querySelectorAll('.nav-link');
+        //     navLinks.forEach(link => {
+        //         link.classList.remove('text-primary-teal', 'font-bold');
+        //         link.classList.add('text-gray-600', 'font-medium');
+        //         if (link.getAttribute('data-page') === pageId) {
+        //             link.classList.add('text-primary-teal', 'font-bold');
+        //             link.classList.remove('text-gray-600', 'font-medium');
+        //         }
+        //     });
 
-            // Scroll to the top of the main content
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        //     window.scrollTo({ top: 0, behavior: 'smooth' });
+        // }
 
-        // --- Mobile Menu Toggle ---
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
+        // const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        // const mobileMenu = document.getElementById('mobile-menu');
 
-        function toggleMobileMenu() {
-             mobileMenu.classList.toggle('hidden');
-        }
+        // function toggleMobileMenu() {
+        //      mobileMenu.classList.toggle('hidden');
+        // }
 
-        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        // mobileMenuBtn.addEventListener('click', toggleMobileMenu);
 
 
-        // --- Appointment Form Submission Handler (Simulated) ---
-        function handleAppointment(event) {
-            event.preventDefault(); // Stop default form submission
+        // function handleAppointment(event) {
+        //     event.preventDefault(); 
             
-            const form = event.target;
-            const confirmationMessage = document.getElementById('confirmation-message');
+        //     const form = event.target;
+        //     const confirmationMessage = document.getElementById('confirmation-message');
 
-            // 1. Simulate form processing (In a real app, this would be an API call)
-            console.log("Appointment Request Submitted:", {
-                name: form.name.value,
-                email: form.email.value,
-                phone: form.phone.value,
-                service: form.service.value
-            });
+        //     console.log("Appointment Request Submitted:", {
+        //         name: form.name.value,
+        //         email: form.email.value,
+        //         phone: form.phone.value,
+        //         service: form.service.value
+        //     });
 
-            // 2. Hide form and show confirmation message
-            form.style.display = 'none';
-            confirmationMessage.classList.remove('hidden');
+        //     form.style.display = 'none';
+        //     confirmationMessage.classList.remove('hidden');
 
-            // 3. Clear the form (optional)
-            form.reset(); 
+        //     form.reset(); 
 
-            // 4. Set a timeout to re-show the form after a while (or redirect)
-            setTimeout(() => {
-                confirmationMessage.classList.add('hidden');
-                form.style.display = 'block';
-            }, 8000); // Re-show form after 8 seconds
+        //     setTimeout(() => {
+        //         confirmationMessage.classList.add('hidden');
+        //         form.style.display = 'block';
+        //     }, 8000); 
+        // }
 
-            // In a real application, you would add an async/await fetch call here.
-        }
-
-        // Initialize the first page
-        document.addEventListener('DOMContentLoaded', () => {
-            showPage('home');
-        });
+        // document.addEventListener('DOMContentLoaded', () => {
+        //     showPage('home');
+        // });
     </script>
 </body>
 </html>

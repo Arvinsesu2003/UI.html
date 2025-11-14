@@ -1,0 +1,43 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F7F9FB; /* light-bg */
+            padding-top: 4rem; /* Space for fixed header */
+        }
+        
+        .page-section {
+            display: none;
+            min-height: calc(100vh - 4rem); /* Full height minus header */
+        }
+        .page-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom style for the appointment button (touch target) */
+        .cta-button {
+            transition: all 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 128, 128, 0.4);
+        }
+        
+        /* Style for the gallery items */
+        .gallery-item {
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            transition: transform 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .gallery-item:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
